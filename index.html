@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>J Srinivasalu — Software Engineer &amp; Team Lead</title>
-  <meta name="description" content="Software Engineer &amp; Team Lead at IBM Software in Bengaluru, India. Building distributed backend systems, agentic AI tooling (MCP), Kubernetes workload orchestration, and discrete-event validation simulators in Java and Python.">
+  <meta name="description" content="Software Engineer &amp; Team Lead at IBM Software in Bengaluru, India. Building backend services, agentic AI tooling (MCP), logic-based per-analysis Kubernetes API pod scaling, and validation simulators in Java and Python.">
   <meta name="author" content="J Srinivasalu">
   <link rel="canonical" href="https://srinivasj.dev">
 
   <!-- Open Graph -->
   <meta property="og:title" content="J Srinivasalu — Software Engineer &amp; Team Lead">
-  <meta property="og:description" content="Distributed backend systems, agentic AI, MCP &amp; Kubernetes orchestration in Java and Python. Team Lead at IBM Software, Patent Co-Inventor, BeeAI OSS Contributor.">
+  <meta property="og:description" content="Backend engineering, agentic AI, MCP &amp; K8s APIs in Java and Python. Team Lead at IBM Software, Patent Co-Inventor, BeeAI OSS Contributor.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://j-srinivasalu.github.io/portfolio-website/">
   <meta property="og:image" content="https://j-srinivasalu.github.io/portfolio-website/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="J Srinivasalu — Software Engineer &amp; Team Lead, Distributed Backend, Agentic AI, MCP &amp; Kubernetes">
+  <meta property="og:image:alt" content="J Srinivasalu — Software Engineer &amp; Team Lead, Backend Engineering, Agentic AI, MCP &amp; K8s APIs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="J Srinivasalu — Software Engineer &amp; Team Lead">
-  <meta name="twitter:description" content="Distributed backend systems, agentic AI, MCP &amp; Kubernetes orchestration in Java and Python.">
+  <meta name="twitter:description" content="Backend engineering, agentic AI, MCP &amp; K8s APIs in Java and Python.">
   <meta name="twitter:image" content="https://j-srinivasalu.github.io/portfolio-website/assets/images/og-image.png">
 
   <!-- Favicons (relative paths for GitHub Pages + custom domain compatibility) -->
@@ -126,10 +126,10 @@
         <div class="hero-copy">
           <p class="eyebrow">IBM Software · Bengaluru, India</p>
           <h1 class="hero-title">J Srinivasalu</h1>
-          <p class="hero-role">Software Engineer &amp; Team Lead — Distributed Backend, Agentic AI &amp; Kubernetes</p>
+          <p class="hero-role">Software Engineer &amp; Team Lead — Backend Engineering, Agentic AI &amp; MCP</p>
           <p class="hero-summary">
-            4.5+ years at IBM building distributed backend services, agentic AI tooling (MCP),
-            Kubernetes workload orchestration, and discrete-event validation simulators in
+            4.5+ years at IBM building backend services, agentic AI tooling (MCP),
+            logic-based per-analysis Kubernetes API pod scaling, and discrete-event validation simulators in
             <strong>Java and Python</strong>.
           </p>
 
@@ -272,10 +272,10 @@
                   with natural-language diagnostics.
                 </li>
                 <li>
-                  <strong>Kubernetes Pod Lifecycle Orchestrator:</strong>
-                  Designed an on-demand pod orchestrator (Python, FastAPI, Kubernetes API) to dynamically provision,
-                  readiness-gate, and tear down isolated per-analysis DuckDB pods—solving stateful in-process workload limits
-                  that CPU/memory autoscaling could not isolate.
+                  <strong>Per-Analysis Pod Scaling (Kubernetes APIs):</strong>
+                  Implemented logic-based, on-demand pod scaling (Python, FastAPI, Kubernetes APIs) to dynamically provision,
+                  readiness-gate, and tear down one isolated DuckDB pod per analysis session—used instead of CPU/memory
+                  autoscaling because stateful in-process workloads could not be safely shared.
                 </li>
                 <li>
                   <strong>Shared Connectivity &amp; Auth Layer:</strong>
@@ -361,7 +361,7 @@
               data-tab="orchestrator"
             >
               <span class="tab-index">01</span>
-              <span class="tab-label">K8s DuckDB Pod Orchestrator</span>
+              <span class="tab-label">Per-Analysis K8s API Scaling</span>
             </button>
             <button
               type="button"
@@ -394,15 +394,15 @@
             <div class="system-panel is-active" role="tabpanel" id="panel-orchestrator" aria-labelledby="tab-orchestrator">
               <div class="panel-grid">
                 <div class="panel-text">
-                  <h3>On-Demand Kubernetes Pod Lifecycle Orchestrator</h3>
+                  <h3>Logic-Based Per-Analysis Pod Scaling (K8s APIs)</h3>
                   <p class="panel-problem">
-                    <strong>Problem:</strong> Stateful, in-process DuckDB analysis workloads could not be safely isolated by standard
-                    CPU/memory horizontal autoscaling—concurrent runs risked contention and unpredictable memory spikes.
+                    <strong>Problem:</strong> Stateful, in-process DuckDB analysis workloads could not be safely shared inside
+                    a single replica, so standard CPU/memory autoscaling did not fit—concurrent runs risked contention and memory spikes.
                   </p>
                   <p class="panel-solution">
-                    <strong>Design:</strong> Built a programmatic FastAPI control plane over Kubernetes APIs that provisions an
-                    isolated pod per analysis session, waits on readiness gates before routing traffic, and tears down ephemeral
-                    pods cleanly on completion or idle timeout.
+                    <strong>Design:</strong> Built logic-based scaling in a FastAPI service using Kubernetes APIs to provision one
+                    isolated pod per analysis session, wait on readiness gates before routing traffic, and tear down ephemeral
+                    pods cleanly on completion or idle timeout (rather than relying on autoscaling rules).
                   </p>
                   <dl class="panel-facts">
                     <div>
@@ -790,7 +790,7 @@
         <p class="section-kicker">06 / Contact</p>
         <h2 class="contact-title">Let's build reliable systems.</h2>
         <p class="contact-copy">
-          Open to conversations on distributed backend architecture, agentic AI tooling, Kubernetes platforms, and engineering leadership.
+          Open to conversations on backend engineering, agentic AI tooling (MCP), pragmatic cloud tooling, and engineering leadership.
         </p>
 
         <div class="contact-actions">
