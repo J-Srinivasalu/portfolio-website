@@ -12,7 +12,15 @@
   <meta property="og:title" content="J Srinivasalu — Software Engineer &amp; Team Lead">
   <meta property="og:description" content="Distributed backend systems, agentic AI (MCP, NL2SQL), Kubernetes orchestration &amp; validation simulators. Team Lead at IBM Software, Patent Co-Inventor, BeeAI OSS Contributor.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://srinivasj.dev">
+  <meta property="og:url" content="https://j-srinivasalu.github.io/portfolio-website/">
+  <meta property="og:image" content="https://j-srinivasalu.github.io/portfolio-website/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="J Srinivasalu — Software Engineer &amp; Team Lead, Distributed Backend, Agentic AI &amp; Kubernetes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="J Srinivasalu — Software Engineer &amp; Team Lead">
+  <meta name="twitter:description" content="Distributed backend systems, agentic AI (MCP, NL2SQL), Kubernetes orchestration &amp; validation simulators.">
+  <meta name="twitter:image" content="https://j-srinivasalu.github.io/portfolio-website/assets/images/og-image.png">
 
   <!-- Favicons (relative paths for GitHub Pages + custom domain compatibility) -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
@@ -55,6 +63,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#experience" id="nav-experience">Experience</a>
         <a href="#systems" id="nav-systems">Systems</a>
+        <a href="#notes" id="nav-notes">Notes</a>
         <a href="#work-ip" id="nav-work-ip">Patents &amp; OSS</a>
         <a href="#skills" id="nav-skills">Skills</a>
         <a href="#contact" id="nav-contact">Contact</a>
@@ -102,6 +111,7 @@
       <div class="container mobile-nav-inner">
         <a href="#experience" class="mobile-nav-link">Experience</a>
         <a href="#systems" class="mobile-nav-link">Systems</a>
+        <a href="#notes" class="mobile-nav-link">Notes</a>
         <a href="#work-ip" class="mobile-nav-link">Patents &amp; OSS</a>
         <a href="#skills" class="mobile-nav-link">Skills</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
@@ -125,7 +135,9 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#experience" id="cta-experience">View experience</a>
-            <a class="btn btn-secondary" href="#contact" id="cta-contact">Get in touch</a>
+            <a class="btn btn-secondary" href="assets/resume/J_Srinivasalu_Resume.pdf" target="_blank" rel="noopener noreferrer" id="cta-resume">
+              Resume (PDF)
+            </a>
           </div>
 
           <ul class="hero-links" aria-label="Profile links">
@@ -196,11 +208,17 @@
           </div>
           <div class="metric-item">
             <span class="metric-value">1 Patent</span>
-            <span class="metric-label">Defensive publication (<code>IPCOM000279028D</code>)</span>
+            <span class="metric-label">
+              Defensive publication ·
+              <a class="metric-ref-link" href="https://priorart.ip.com/IPCOM/00279028D" target="_blank" rel="noopener noreferrer" id="metric-patent-link">IPCOM000279028D ↗</a>
+            </span>
           </div>
           <div class="metric-item">
             <span class="metric-value">OSS</span>
-            <span class="metric-label">Merged upstream BeeAI contribution (<code>PR #1491</code>)</span>
+            <span class="metric-label">
+              Merged BeeAI contribution ·
+              <a class="metric-ref-link" href="https://github.com/i-am-bee/beeai-framework/pull/1491" target="_blank" rel="noopener noreferrer" id="metric-pr-link">PR #1491 ↗</a>
+            </span>
           </div>
         </div>
       </div>
@@ -276,7 +294,7 @@
                   <strong>Offline Migration Validation Simulator (R&amp;D Lead):</strong>
                   Leading R&amp;D on a Python discrete-event simulator with an in-memory virtual clock designed to
                   compress lengthy migration validation cycles—replaying full-day enterprise schedules offline in seconds
-                  with high seeded-defect recall and substantially reduced triage noise.
+                  to evaluate dependency and timing behavior before cutover.
                 </li>
               </ul>
 
@@ -579,11 +597,72 @@
       </div>
     </section>
 
-    <!-- Patents & Open Source -->
-    <section class="section" id="work-ip">
+    <!-- Engineering Notes -->
+    <section class="section" id="notes">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">03 / Public Work &amp; IP</p>
+          <p class="section-kicker">03 / Engineering Notes</p>
+          <h2 class="section-title">Selected Write-Ups</h2>
+          <p class="section-lead">
+            Vendor-neutral notes on architectural patterns I work with—focused on general systems design rather than proprietary implementations.
+          </p>
+        </div>
+
+        <div class="notes-grid reveal">
+          <article class="note-card">
+            <div>
+              <div class="note-meta">
+                <span class="note-tag">Kubernetes · Analytics</span>
+                <span>~3 min read</span>
+              </div>
+              <h3 class="note-title">Isolating Stateful In-Process Analytics on Kubernetes</h3>
+              <p class="note-excerpt">
+                Why standard CPU/memory autoscaling struggles with embedded analytical engines like DuckDB, and how ephemeral readiness-gated per-session pods keep multi-tenant runs predictable.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="note-read-btn"
+              id="open-note-k8s"
+              data-note="k8s"
+              data-kicker="Note 01 · Kubernetes &amp; Stateful Workloads"
+              data-title="Isolating Stateful In-Process Analytics on Kubernetes"
+            >
+              Read note →
+            </button>
+          </article>
+
+          <article class="note-card">
+            <div>
+              <div class="note-meta">
+                <span class="note-tag">Agentic AI · Security</span>
+                <span>~3 min read</span>
+              </div>
+              <h3 class="note-title">Designing Safe Tool Contracts for MCP &amp; NL2SQL Diagnostics</h3>
+              <p class="note-excerpt">
+                Practical guardrails for exposing operational diagnostics to AI agents: narrow read-first tool schemas, unified TLS/mTLS transport boundaries, and pairing raw SQL evidence with concise summaries.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="note-read-btn"
+              id="open-note-mcp"
+              data-note="mcp"
+              data-kicker="Note 02 · Agentic AI &amp; Tooling"
+              data-title="Designing Safe Tool Contracts for MCP &amp; NL2SQL Diagnostics"
+            >
+              Read note →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patents & Open Source -->
+    <section class="section section-tinted" id="work-ip">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">04 / Public Work &amp; IP</p>
           <h2 class="section-title">Patents &amp; Open Source</h2>
         </div>
 
@@ -630,10 +709,10 @@
     </section>
 
     <!-- Technical Skills -->
-    <section class="section section-tinted" id="skills">
+    <section class="section" id="skills">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">04 / Technical Stack</p>
+          <p class="section-kicker">05 / Technical Stack</p>
           <h2 class="section-title">Skills &amp; Credentials</h2>
         </div>
 
@@ -706,9 +785,9 @@
     </section>
 
     <!-- Contact -->
-    <section class="section contact-section" id="contact">
+    <section class="section section-tinted contact-section" id="contact">
       <div class="container contact-inner reveal">
-        <p class="section-kicker">05 / Contact</p>
+        <p class="section-kicker">06 / Contact</p>
         <h2 class="contact-title">Let's build reliable systems.</h2>
         <p class="contact-copy">
           Open to conversations on distributed backend architecture, agentic AI tooling, Kubernetes platforms, and engineering leadership.
@@ -721,6 +800,9 @@
           <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="srinivasalujuldi@gmail.com">
             Copy email
           </button>
+          <a class="btn btn-secondary" href="assets/resume/J_Srinivasalu_Resume.pdf" target="_blank" rel="noopener noreferrer" id="contact-resume-btn">
+            Resume (PDF)
+          </a>
         </div>
 
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
@@ -739,6 +821,72 @@
       </ul>
     </div>
   </footer>
+
+  <!-- Accessible Reader Dialog for Engineering Notes -->
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+    <div class="note-dialog-inner">
+      <div class="note-dialog-header">
+        <div>
+          <p class="note-dialog-kicker" id="note-dialog-kicker">Engineering Note</p>
+          <h3 class="note-dialog-title" id="note-dialog-title"></h3>
+        </div>
+        <button type="button" class="note-dialog-close" id="note-dialog-close" aria-label="Close note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="note-dialog-body" id="note-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <template id="note-tpl-k8s">
+    <h4>Why standard autoscaling falls short</h4>
+    <p>
+      Horizontal Pod Autoscaling (HPA) works well for stateless HTTP APIs where any replica can absorb the next request.
+      Embedded in-process analytical engines—such as DuckDB running inside a service container—behave differently: a single
+      heavy query or large dataset scan can claim substantial in-process memory and temporary disk, directly impacting
+      co-located requests before CPU or memory averages ever trigger a scale-out event.
+    </p>
+    <h4>The ephemeral per-session pod pattern</h4>
+    <ul>
+      <li><strong>Programmatic lifecycle via Kubernetes APIs:</strong> A lightweight control plane creates an isolated pod per analysis session rather than multiplexing unrelated workloads inside one shared process.</li>
+      <li><strong>Explicit readiness gating:</strong> Traffic is routed only after the session pod passes readiness checks, avoiding flaky cold-start timeouts and half-initialized state.</li>
+      <li><strong>Hard blast-radius boundaries:</strong> Pod-level resource requests and limits guarantee that an expensive query cannot destabilize neighboring analyses.</li>
+      <li><strong>Deterministic teardown:</strong> Pods are reclaimed automatically on completion, failure, or idle timeout so cluster capacity returns cleanly without manual cleanup.</li>
+    </ul>
+    <h4>Tradeoffs to keep in mind</h4>
+    <p>
+      Cold-start latency matters more than with warm shared pools, so keeping the worker image minimal and tuning readiness
+      probe intervals pays off quickly. For very small, fast queries, routing directly to a lightweight worker avoids
+      unnecessary scheduling overhead while keeping heavy sessions strictly isolated.
+    </p>
+    <p class="note-disclaimer">General architectural note — no employer-specific code, configurations, or internal metrics included.</p>
+  </template>
+
+  <template id="note-tpl-mcp">
+    <h4>Treat agent tools like public API contracts</h4>
+    <p>
+      When connecting LLMs to backend diagnostics through the Model Context Protocol (MCP), the biggest reliability win
+      rarely comes from prompt tweaking—it comes from well-scoped tool contracts. Broad, catch-all endpoints encourage
+      unpredictable calls, whereas focused, read-first tools with clear input schemas make agent behavior easier to reason
+      about, audit, and test.
+    </p>
+    <h4>Patterns that keep NL2SQL &amp; diagnostics dependable</h4>
+    <ul>
+      <li><strong>Separate transport from tool logic:</strong> Centralize authentication and encryption (such as configurable mTLS, TLS, or Basic Auth) in a shared transport layer so every new tool inherits consistent security defaults instead of re-implementing HTTP clients.</li>
+      <li><strong>Ground summaries in deterministic query results:</strong> Return structured rows or aggregated metrics alongside any natural-language LLM summary so engineers can always inspect the underlying evidence.</li>
+      <li><strong>Constrain execution scope:</strong> Validate generated SQL read-only intent, apply row and execution limits, and return actionable error messages that let the caller recover gracefully.</li>
+      <li><strong>Keep schemas crisp:</strong> Concise parameter descriptions and typed outputs dramatically reduce hallucinated arguments and redundant round-trips.</li>
+    </ul>
+    <h4>Where this pays off</h4>
+    <p>
+      Engineers stop spending time writing one-off boilerplate queries during incident triage or migration checks, while
+      operations teams retain clear security boundaries and reproducible query outputs.
+    </p>
+    <p class="note-disclaimer">General architectural note — no employer-specific code, configurations, or internal metrics included.</p>
+  </template>
 
   <script src="js/main.js"></script>
 </body>

@@ -183,4 +183,60 @@
       navObserver.observe(sec);
     });
   }
+  /* Engineering Notes Modal */
+  var noteDialog = document.getElementById('note-dialog');
+  var noteDialogKicker = document.getElementById('note-dialog-kicker');
+  var noteDialogTitle = document.getElementById('note-dialog-title');
+  var noteDialogBody = document.getElementById('note-dialog-body');
+  var noteCloseBtn = document.getElementById('note-dialog-close');
+  var noteTriggers = document.querySelectorAll('.note-read-btn[data-note]');
+
+  if (noteDialog && noteDialogTitle && noteDialogBody && noteTriggers.length) {
+    var lastTrigger = null;
+
+    noteTriggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var templateId = 'note-tpl-' + btn.getAttribute('data-note');
+        var template = document.getElementById(templateId);
+        if (!template) {
+          return;
+        }
+        lastTrigger = btn;
+        noteDialogKicker.textContent = btn.getAttribute('data-kicker') || 'Engineering Note';
+        noteDialogTitle.textContent = btn.getAttribute('data-title') || '';
+        noteDialogBody.innerHTML = '';
+        noteDialogBody.appendChild(template.content.cloneNode(true));
+        if (typeof noteDialog.showModal === 'function') {
+          noteDialog.showModal();
+        } else {
+          noteDialog.setAttribute('open', '');
+        }
+        noteDialogBody.scrollTop = 0;
+      });
+    });
+
+    function closeNoteDialog() {
+      if (typeof noteDialog.close === 'function') {
+        noteDialog.close();
+      } else {
+        noteDialog.removeAttribute('open');
+      }
+    }
+
+    if (noteCloseBtn) {
+      noteCloseBtn.addEventListener('click', closeNoteDialog);
+    }
+
+    noteDialog.addEventListener('click', function (event) {
+      if (event.target === noteDialog) {
+        closeNoteDialog();
+      }
+    });
+
+    noteDialog.addEventListener('close', function () {
+      if (lastTrigger) {
+        lastTrigger.focus();
+      }
+    });
+  }
 })();
