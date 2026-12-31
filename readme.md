@@ -1,3 +1,7 @@
- web link: https://j-srinivasalu.github.io/portfolio-website
+# J Srinivasalu — Portfolio Website
 
- netlify link: 
+Personal portfolio site built with plain HTML, CSS, and JavaScript.
+
+- **Custom domain:** https://srinivasj.dev
+- **GitHub Pages:** https://j-srinivasalu.github.io/portfolio-website/
+- **Profile:** https://github.com/J-Srinivasalu
